@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grain Loss Calculator</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Grain Loss">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#eef2e8;--card:#ffffff;--ink:#1c2b18;--mute:#5d6b55;--line:#cfd9c5;--acc:#367C2B;--accink:#FFDE00;--good:#2e7d32;--warn:#d98e04;--bad:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10170e;--card:#1a2517;--ink:#eef3e8;--mute:#9fb093;--line:#2f4029;--acc:#FFDE00;--accink:#1b2a12;--good:#66bb6a;--warn:#ffb300;--bad:#ef5350}}
+:root[data-theme="dark"]{--bg:#10170e;--card:#1a2517;--ink:#eef3e8;--mute:#9fb093;--line:#2f4029;--acc:#FFDE00;--accink:#1b2a12;--good:#66bb6a;--warn:#ffb300;--bad:#ef5350}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 10px;background:#367C2B;color:#FFDE00;padding:14px 16px;border-radius:12px;border-bottom:4px solid #FFDE00}.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mute)}
+input,select{width:100%;margin-top:3px;padding:10px;font-size:16px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+button{font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.seg button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:14px;cursor:pointer}
+.big{font-size:38px;font-weight:700;line-height:1.1}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;color:#fff;font-weight:600;font-size:14px;margin:6px 0}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+textarea{display:none;width:100%;margin-top:10px;padding:10px;font:14px/1.4 system-ui,sans-serif;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+main{counter-reset:st;padding-bottom:40px}
+.card{box-shadow:0 1px 4px rgba(0,0,0,.07);padding:16px;margin-bottom:14px}
+.card h2{display:flex;align-items:center;font-size:15px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:700}
+.card h2::before{counter-increment:st;content:counter(st);display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--acc);color:var(--accink);font-size:12px}
+.card>h2{cursor:pointer;margin-bottom:12px}
+.card>h2::after{content:"▾";margin-left:auto;color:var(--mute)}
+.card.c>h2::after{content:"▸"}
+.card.c>*:not(h2){display:none}
+.selw{position:relative;margin-top:3px}.selw select{margin-top:0}
+#myr{position:absolute;top:0;bottom:0;right:44px;display:flex;align-items:center;font-style:italic;font-size:14px;color:var(--mute);pointer-events:none}
+.sub{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.sub:first-child{border-top:0;margin-top:0;padding-top:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.hero{background:linear-gradient(135deg,#4a7c36,#2f5d25);color:#fff;border:0}
+.hero h2{color:#fff}.hero h2::before{background:#FFDE00;color:#1b2a12}.hero h2::after{color:#d3e4c8}
+.hero .big{color:#FFDE00;font-size:44px}
+.hero .stat{border-top-color:rgba(255,255,255,.22)}
+.hero .note{color:#d3e4c8}
+.hero button.p{background:#FFDE00;color:#1b2a12;border-color:#FFDE00}
+.sbtn{width:100%;padding:11px;font-size:15px;font-weight:600;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:10px}
+.sbtn.set{background:var(--acc);color:var(--accink)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-top:4px solid #FFDE00}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.lmhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+input.sw{-webkit-appearance:none;appearance:none;width:50px;height:28px;margin:0;padding:0;border:0;border-radius:14px;background:var(--line);position:relative;cursor:pointer;flex:none}
+input.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+input.sw:checked{background:var(--acc)}
+input.sw:checked::after{left:25px}
+.lmres{margin-top:12px;border-radius:14px;padding:18px;text-align:center;background:linear-gradient(135deg,#4a7c36,#2f5d25);color:#fff}
+.lmn{font-size:48px;font-weight:700;line-height:1}
+.lml{letter-spacing:.1em;font-weight:600;color:#FFDE00;margin-top:6px}
+.lmf{font-size:14px;opacity:.92;margin-top:8px}
+a.btn{display:block;text-align:center;text-decoration:none;font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:var(--accink)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.thumbs div{position:relative}
+.thumbs b{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>🌾 Grain Loss Calculator</h1>
+<p class="sub">Catch tray method. Loss is scaled from the tray to the whole cut width.</p>
+<div class="seg"><button id="uM" class="on">Metric</button><button id="uI">US imperial</button></div>
+<div class="seg"><button id="bW" class="on">Weight per area</button><button id="bV">Volume per area</button></div>
+
+<div class="card">
+<h2>Setup</h2>
+<div class="grid">
+<label style="grid-column:1/-1">Combine model<select id="model"></select></label>
+<label>Crop<select id="crop"></select></label>
+<label>Yield (t/ha)<input id="yield" type="number" inputmode="decimal" step="0.1" min="0.1"></label>
+<label>Cut width (m)<input id="cut" type="number" inputmode="decimal" step="0.1" min="0.1"></label>
+<label>Spread width (m)<input id="spread" type="number" inputmode="decimal" step="0.1" min="0.1"></label>
+<label>Tray length (cm)<input id="tl" type="number" inputmode="decimal" min="1"></label>
+<label>Tray width (cm)<input id="tw" type="number" inputmode="decimal" min="1"></label>
+<label style="grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px"><input id="useTkw" type="checkbox" style="width:22px;height:22px;margin:0">Use kernel weight (lets you enter grains counted)</label>
+<label>1000-kernel weight (g)<input id="tkw" type="number" inputmode="decimal" step="0.1" min="0.5"></label>
+<label>Tray area<input id="area" disabled></label>
+<label>Machine rate (t/hr)<input id="perf" type="number" inputmode="decimal" step="0.5" min="0"></label>
+<label>Commodity price ($/t)<input id="price" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Test weight (kg/hL)<input id="twk" type="number" inputmode="decimal" step="0.1" min="1"></label>
+<div class="note" style="grid-column:1/-1;margin-top:0">Loss is scaled by spread width ÷ cut width. If both widths change by the same amount, the ratio stays 1 and the result stays the same for the same catch.</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Catches</h2>
+<div class="seg"><button id="mW" class="on">Weight (g)</button><button id="mC">Grains counted</button></div>
+<label id="lab">Weight of cleaned catch (g)<input id="val" type="number" inputmode="decimal" min="0" step="any"></label>
+<div class="note" id="conv"></div>
+<div class="row" style="margin-top:10px"><button class="p" id="add">Add catch</button><button id="clr">Clear catches</button></div>
+<div class="chips" id="chips"></div>
+<div class="note">Tap a catch to remove it. Use several trays across the spread width and the app averages them.</div>
+</div>
+
+<div class="card hero">
+<h2>Estimated loss</h2>
+<div class="big" id="kg">–</div>
+<span class="badge" id="badge" style="background:var(--mute)">No data</span>
+<div class="stat"><span>Percent of yield</span><b id="pct">–</b></div>
+<div class="stat"><span id="lavg">Average catch (g)</span><b id="avg">–</b></div>
+<div class="stat"><span id="ldha">$ lost per ha</span><b id="dha">–</b></div>
+<div class="stat"><span>$ lost per hr</span><b id="dhr">–</b></div>
+<div class="stat"><span>Catches averaged</span><b id="n">0</b></div>
+<button class="p" id="save" style="width:100%;margin-top:10px">Save to results table</button>
+<p class="note">Under 1% is good, 1–2% acceptable, over 2% high. With pinched grain or small canola seeds, over 2% may be acceptable.</p>
+</div>
+
+<div class="card">
+<div class="lmhead"><div><h2 style="margin:0">Loss monitor limit</h2><div class="note" style="margin:2px 0 0 34px">MY25 and newer machines</div></div><input type="checkbox" id="lm" class="sw"></div>
+<div id="lmb">
+<div class="grid" style="margin-top:10px">
+<label>Monitor reading<input id="mon" type="number" inputmode="decimal" step="0.1" min="0"></label>
+<label>Acceptable loss (%)<input id="acc" type="number" inputmode="decimal" step="0.1" min="0"></label>
+</div>
+<div class="note">Monitor reading is the loss value on the header display during the test.</div>
+<div class="stat" style="margin-top:10px"><span>Measured loss (from the tray test)</span><b id="lmm">–</b></div>
+<div class="lmres"><div class="lmn" id="lmv">–</div><div class="lml">NEW LOSS LIMIT</div><div class="lmf" id="lmf"></div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Results table</h2>
+<table><thead id="tth"></thead><tbody id="tb"></tbody></table>
+<div class="note" style="margin:0 0 8px">Use the Machine settings button under each result to record the combine settings.</div>
+<div class="row"><button id="undo">Remove last</button><button id="clrT">Clear table</button></div>
+</div>
+
+<div class="card">
+<h2>Loss scale at your yield</h2>
+<table><thead id="sth"></thead><tbody id="sc"></tbody></table>
+<div class="note">Steps of 0.25% from 0.25% to 3%, using the yield, machine rate and price above. The nearest level to your current loss is highlighted.</div>
+</div>
+
+<div class="card">
+<h2>Photos &amp; sharing</h2>
+<input id="pic" type="file" accept="image/*" multiple>
+<div class="thumbs" id="th"></div>
+<label>PDF title (Client / location)<input id="rtitle" type="text" maxlength="80" placeholder="e.g. Smith Farms / North paddock" style="margin-bottom:10px"></label>
+<button class="p" id="share" style="width:100%">Create &amp; share PDF</button>
+<div class="row" id="pdfrow" style="display:none;margin-top:8px"><button class="p" id="sharePdf">Share PDF</button><button id="savePdf">Save to Files</button></div>
+<textarea id="stext" rows="8" readonly></textarea>
+<div class="row" id="fb" style="display:none;margin-top:8px"><button id="copy">Copy text</button><a class="btn" id="sms" target="_blank" rel="noopener">Open text message</a></div>
+<div class="note" id="msg">Builds a PDF report with your setup, results, loss scale and photos. In the share sheet you can send it by text or email, or choose Save to Files or OneDrive.</div>
+</div>
+</main>
+<div id="ov"><div class="sheet">
+<h3>Combine settings</h3>
+<div class="note" id="sttl" style="margin:0 0 10px"></div>
+<div class="grid">
+<label>Concave clearance (mm)<input id="s_cc" type="number" inputmode="decimal" step="any"></label>
+<label>Rotor speed (rpm)<input id="s_rs" type="number" inputmode="decimal" step="any"></label>
+<label>Fan speed (rpm)<input id="s_fs" type="number" inputmode="decimal" step="any"></label>
+<label>Chaffer position (mm)<input id="s_ch" type="number" inputmode="decimal" step="any"></label>
+<label>Sieve position (mm)<input id="s_sv" type="number" inputmode="decimal" step="any"></label>
+</div>
+<label style="margin-top:10px">Comments (external settings)<textarea id="s_com" rows="4" style="display:block"></textarea></label>
+<div class="row" style="margin-top:12px"><button id="setCancel">Cancel</button><button class="p" id="setSave">Save settings</button></div>
+</div></div>
+
+<script>
+var CROPS={Wheat:[35,6,77.2],Barley:[42,5.5,61.8],Oats:[33,4.5,41.2],Corn:[330,11,72.1],Soybeans:[160,3.5,77.2],Canola:[4,3,64.4],Sorghum:[28,5.5,72.1],Rice:[25,8,57.9]};
+var $=function(i){return document.getElementById(i)};
+var st={crop:"Wheat",yield:6,tkw:35,cut:12,spread:12,tl:100,tw:25,mode:"W",useTkw:true,perf:25,price:300,units:"M",basis:"W",twk:77.2,catches:[],rows:[]};
+var photos=[];
+var NEWM=["X9 1100","X9 1000","S7 900","S7 800","S7 700","S7 600"],OLDM=["X9 1100","X9 1000","S790","S780","S770"].map(function(m){return m+" (<2024)"}),MODELS=NEWM.concat(OLDM);
+function isOld(m){return OLDM.indexOf(m)>-1}
+[["2025 and newer",NEWM],["2024 and older",OLDM]].forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(m){var o=document.createElement("option");o.value=m;o.textContent=m.replace(" (<2024)","");og.appendChild(o)});$("model").appendChild(og)});
+var sel=$("crop");
+Object.keys(CROPS).forEach(function(c){var o=document.createElement("option");o.value=o.textContent=c;sel.appendChild(o)});
+try{var s=JSON.parse(localStorage.getItem("glm2")||"null");if(s&&s.crop)st=s}catch(e){}
+function persist(){try{localStorage.setItem("glm2",JSON.stringify(st))}catch(e){}}
+function f(x,d){return isFinite(x)?x.toFixed(d):"–"}
+function load(){if(["S770","S780","S790"].indexOf(st.model)>-1)st.model+=" (<2024)";if(MODELS.indexOf(st.model)<0)st.model=MODELS[0];$("model").value=st.model;if(st.perf==null)st.perf=25;if(st.price==null)st.price=300;if(st.acc==null)st.acc=1;if(st.units==null)st.units="M";if(st.basis==null)st.basis="W";if(st.twk==null)st.twk=77.2;sel.value=st.crop;refill();if(!st.mon)$("mon").value=""}
+function calc(){
+var a=(st.tl*st.tw)/10000;
+$("area").value=imp()?f(a*SQFT,3)+" ft²":f(a,4)+" m²";
+var u=st.useTkw!==false;if(!u)st.mode="W";var m=st.mode==="C";$("useTkw").checked=u;$("tkw").disabled=!u;$("mC").disabled=!u;$("mC").style.opacity=u?"":".4";
+$("mW").className=m?"":"on";$("mC").className=m?"on":"";
+$("lab").firstChild.nodeValue=m?"Grains counted in tray":"Weight of cleaned catch ("+(imp()?"oz":"g")+")";$("mW").textContent="Weight ("+(imp()?"oz":"g")+")";
+var v=parseFloat($("val").value);
+$("conv").textContent=(m&&v>0&&st.tkw>0)?"≈ "+gs(v*st.tkw/1000)+" at "+st.tkw+" g per 1000 kernels":"";
+$("chips").innerHTML=st.catches.map(function(c,i){return '<span class="chip" data-i="'+i+'">#'+(i+1)+': '+gs(c.g)+(c.n!=null?' ('+c.n+' grains)':'')+' ✕</span>'}).join("");
+$("n").textContent=st.catches.length;
+var r=result();
+if(!r){$("kg").textContent="–";$("pct").textContent=$("avg").textContent=$("dha").textContent=$("dhr").textContent="–";var b=$("badge");b.textContent="No data";b.style.background="var(--mute)"}
+else{
+$("kg").textContent=f(lD(r.loss,st.twk),2)+" "+UL().l;$("dha").textContent="$"+f(r.dha*af(),2);$("dhr").textContent="$"+f(r.dhr,2);$("pct").textContent=f(r.pct,2)+"%";$("avg").textContent=imp()?f(r.g/GOZ,3):f(r.g,2);
+var b=$("badge");
+if(r.pct<1){b.textContent="Good (under 1%)";b.style.background="var(--good)"}
+else if(r.pct<=2){b.textContent="Acceptable (1–2%)";b.style.background="var(--warn)"}
+else{b.textContent="High (over 2%)";b.style.background="var(--bad)"}}
+$("tb").innerHTML=st.rows.map(function(x,i){return "<tr data-i=\""+i+"\" style=\"cursor:pointer\"><td>"+(x.set?"● ":"")+f(yD(x.y,x.tk),(vol()||imp())?1:2)+"</td><td>"+(imp()?f(x.g/GOZ,3):f(x.g,1))+"</td><td>"+f(lD(x.loss,x.tk),2)+"</td><td>"+f(x.pct,2)+"</td><td>"+(x.dha==null?"–":"$"+f(x.dha*af(),2))+"</td><td>"+(x.dhr==null?"–":"$"+f(x.dhr,2))+"</td></tr><tr data-i=\""+i+"\"><td colspan=\"6\" style=\"text-align:left\"><button class=\"sbtn"+(x.set?" set":"")+"\">⚙ "+(x.set?"Machine settings saved - tap to edit":"Add machine settings")+"</button></td></tr>"}).join("")||'<tr><td colspan="6" style="text-align:center;color:var(--mute)">No saved results yet</td></tr>';scale(r);lim(r);
+}
+function scale(r){var h="",ps=[],best=-1,bd=9;for(var q=0.25;q<=3.001;q+=0.25)ps.push(q);if(r&&r.pct>=0.125&&r.pct<=3.125)ps.forEach(function(v,j){var d=Math.abs(v-r.pct);if(d<bd){bd=d;best=j}});ps.forEach(function(p,j){var kg=st.yield*1000*p/100,on=j===best;h+="<tr"+(on?' style="font-weight:700;color:var(--acc)"':"")+"><td>"+p.toFixed(2)+"</td><td>"+f(lD(kg),2)+"</td><td>"+f(kg/1000*st.price*af(),2)+"</td><td>"+f(lhD(st.perf*p/100),1)+"</td><td>"+f(st.perf*p/100*st.price,2)+"</td></tr>"});$("sc").innerHTML=h}
+function lim(r){$("lm").closest(".card").style.display=isOld(st.model)?"none":"";$("myr").textContent=isOld(st.model)?"MY24 and older":"MY25 and newer";var on=st.lm!==false;$("lm").checked=on;$("lmb").style.display=on?"":"none";
+var p=r?r.pct:0,ok=p>0&&st.mon>0&&st.acc>0,v=ok?st.mon*st.acc/p:0;
+$("lmm").textContent=p>0?f(p,2)+"%":"–";$("lmv").textContent=ok?f(v,1):"–";
+$("lmf").textContent=ok?st.mon+" × "+st.acc+"% ÷ "+f(p,2)+"% = "+f(v,1):"Enter the monitor reading and add a catch"}
+var GOZ=28.3495;function gs(g){return imp()?f(g/GOZ,3)+" oz":f(g,2)+" g"}
+var AC=0.404686,FT=3.28084,IN=0.393701,SQFT=10.7639,BU=0.35239,TON=1.10231,LBK=1.28718;
+function imp(){return st.units==="I"}
+function vol(){return st.basis==="V"}
+function af(){return imp()?AC:1}
+function qm(t){var T=t>0?t:(st.twk>0?st.twk:77.2);return vol()?(imp()?T*BU/1000:T/1000):(imp()?0.000453592:1)}
+function yqm(t){var T=t>0?t:(st.twk>0?st.twk:77.2);return imp()?T*BU/1000:qm(t)}
+function yD(y,t){return y*af()/yqm(t)}
+function lD(kg,t){if(!vol())return imp()?kg*0.892179:kg;return kg/1000*af()/qm(t)}
+function lhD(tp,t){if(!vol())return tp*(imp()?2204.62:1000);return tp/qm(t)}
+var FM={yield:[function(x){return yD(x)},function(v){return v*yqm()/af()}],
+perf:[function(x){return x/qm()},function(v){return v*qm()}],
+price:[function(x){return x*qm()},function(v){return v/qm()}],
+cut:[function(x){return imp()?x*FT:x},function(v){return imp()?v/FT:v}],
+tl:[function(x){return imp()?x*IN:x},function(v){return imp()?v/IN:v}],
+twk:[function(x){return imp()?x/LBK:x},function(v){return imp()?v*LBK:v}]};
+FM.spread=FM.cut;FM.tw=FM.tl;
+function UL(){var i=imp(),v=vol();return{y:i?"bu/ac":(v?"hL/ha":"t/ha"),l:v?(i?"bu/ac":"hL/ha"):(i?"lb/ac":"kg/ha"),r:v?(i?"bu/hr":"hL/hr"):(i?"lb/hr":"t/hr"),p:v?(i?"$/bu":"$/hL"):(i?"$/lb":"$/t"),a:i?"ac":"ha",lh:v?(i?"bu/hr":"hL/hr"):(i?"lb/hr":"kg/hr"),w:i?"ft":"m",t:i?"in":"cm",tw:i?"lb/bu":"kg/hL"}}
+function lbl(id,t){var n=$(id).parentNode.firstChild;if(n&&n.nodeType===3)n.nodeValue=t}
+function refill(){var L=UL();$("val").value="";
+[["yield",2],["perf",2],["price",(imp()&&!vol())?4:2],["cut",2],["spread",2],["tl",1],["tw",1],["twk",1]].forEach(function(a){$(a[0]).value=+FM[a[0]][0](st[a[0]]).toFixed(a[1])});
+$("tkw").value=st.tkw;$("acc").value=st.acc;$("mon").value=st.mon||"";
+lbl("yield","Yield ("+L.y+")");lbl("perf","Machine rate ("+L.r+")");lbl("price","Commodity price ("+L.p+")");lbl("cut","Cut width ("+L.w+")");lbl("spread","Spread width ("+L.w+")");lbl("tl","Tray length ("+L.t+")");lbl("tw","Tray width ("+L.t+")");lbl("twk","Test weight ("+L.tw+")");
+$("twk").parentNode.style.display=(vol()||imp())?"":"none";
+$("ldha").textContent="$ lost per "+L.a;$("lavg").textContent="Average catch ("+(imp()?"oz":"g")+")";
+$("uM").className=imp()?"":"on";$("uI").className=imp()?"on":"";$("bW").className=vol()?"":"on";$("bV").className=vol()?"on":"";
+$("tth").innerHTML="<tr><th>Yield ("+L.y+")</th><th>Caught ("+(imp()?"oz":"g")+")</th><th>Loss ("+L.l+")</th><th>Loss (%)</th><th>$ lost /"+L.a+"</th><th>$ lost /hr</th></tr>";
+$("sth").innerHTML="<tr><th>Loss (%)</th><th>Grain ("+L.l+")</th><th>$ lost /"+L.a+"</th><th>Grain ("+L.lh+")</th><th>$ lost /hr</th></tr>"}
+function result(){
+if(!st.catches.length||!(st.tl>0&&st.tw>0&&st.cut>0&&st.spread>0&&st.yield>0))return null;
+var g=st.catches.reduce(function(a,c){return a+c.g},0)/st.catches.length;
+var gm2=g/((st.tl*st.tw)/10000);
+var loss=gm2*10*st.spread/st.cut;
+var pct=loss/(st.yield*1000)*100;return {g:g,loss:loss,pct:pct,y:st.yield,dha:loss/1000*st.price,dhr:st.perf*pct/100*st.price}}
+function upd(){persist();calc()}
+sel.onchange=function(){var c=CROPS[sel.value];st.crop=sel.value;st.tkw=c[0];st.yield=c[1];st.twk=c[2];load();upd()};
+["yield","tkw","cut","spread","tl","tw","perf","price","mon","acc","twk"].forEach(function(k){$(k).oninput=function(){var v=parseFloat(this.value)||0;st[k]=FM[k]?FM[k][1](v):v;upd()}});
+$("val").oninput=calc;
+$("mW").onclick=function(){st.mode="W";upd()};
+$("mC").onclick=function(){st.mode="C";upd()};
+$("useTkw").onchange=function(){st.useTkw=this.checked;upd()};
+$("add").onclick=function(){var v=parseFloat($("val").value);if(!(v>=0))return;
+st.catches.push(st.mode==="C"?{g:v*st.tkw/1000,n:v}:{g:imp()?v*GOZ:v,n:null});$("val").value="";upd()};
+$("clr").onclick=function(){st.catches=[];upd()};
+$("chips").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null){st.catches.splice(+i,1);upd()}};
+$("save").onclick=function(){var r=result();if(!r)return;r.model=st.model;r.tk=st.twk;st.rows.push(r);upd()};
+$("undo").onclick=function(){st.rows.pop();upd()};
+$("clrT").onclick=function(){st.rows=[];upd()};
+function thumbs(){$("th").innerHTML="";photos.forEach(function(p,i){var d=document.createElement("div");var im=document.createElement("img");im.src=p.url;var x=document.createElement("b");x.textContent="✕";x.onclick=function(){URL.revokeObjectURL(p.url);photos.splice(i,1);thumbs()};d.appendChild(im);d.appendChild(x);$("th").appendChild(d)})}
+$("pic").onchange=function(){Array.prototype.forEach.call(this.files,function(fl){photos.push({file:fl,url:URL.createObjectURL(fl)})});this.value="";thumbs()};
+function text(){
+var t="Grain loss results – "+st.crop+"\nCut "+FM.cut[0](st.cut).toFixed(1)+" "+UL().w+", spread "+FM.spread[0](st.spread).toFixed(1)+" "+UL().w+", tray "+FM.tl[0](st.tl).toFixed(1)+" x "+FM.tw[0](st.tw).toFixed(1)+" "+UL().t+"\n\nYield "+UL().y+" | Caught "+(imp()?"oz":"g")+" | Loss "+UL().l+" | Loss % | $/"+UL().a+" | $/hr\n";
+var rows=st.rows.slice();if(!rows.length){var r=result();if(r)rows.push(r)}
+rows.forEach(function(x){t+=f(yD(x.y,x.tk),2)+" | "+(imp()?f(x.g/GOZ,3):f(x.g,2))+" | "+f(lD(x.loss,x.tk),2)+" | "+f(x.pct,2)+" | "+(x.dha==null?"-":f(x.dha*af(),2))+" | "+(x.dhr==null?"-":f(x.dhr,2))+"\n"});
+return t}
+$("share").onclick=function(){
+var t=text(),files=photos.map(function(p){return p.file}),m=$("msg");
+try{
+if(files.length&&navigator.canShare&&navigator.canShare({files:files})){navigator.share({text:t,files:files}).catch(function(){});return}
+if(navigator.share){navigator.share({text:t}).catch(function(){});m.textContent=files.length?"Photos could not be attached here, so only the results were shared. Add the photos in your messages app.":"";return}
+}catch(e){}
+window.location.href="sms:?&body="+encodeURIComponent(t);
+m.textContent="Opened a text with your results. Attach photos from your camera roll in the message."};
+function fallback(t,files){
+var ta=$("stext");ta.value=t;ta.style.display="block";$("fb").style.display="flex";
+$("sms").href="sms:?&body="+encodeURIComponent(t);
+ta.focus();ta.select();
+var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+function done(g){$("msg").textContent=(g?"Results copied. ":"Sharing is not available here. ")+"Paste them into a text message"+(files.length?" and attach your photos from the camera roll.":".")}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(ok)})}else done(ok)}
+$("copy").onclick=function(){var ta=$("stext"),ok=false;ta.focus();ta.select();try{ok=document.execCommand("copy")}catch(e){}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(function(){$("msg").textContent="Copied."},function(){$("msg").textContent=ok?"Copied.":"Press and hold the text above to copy it."})}else $("msg").textContent=ok?"Copied.":"Press and hold the text above to copy it."};
+$("share").onclick=function(){
+var t=text(),files=photos.map(function(p){return p.file}),m=$("msg");
+if(!st.rows.length&&!result()){m.textContent="Add a catch first, then share.";return}
+if(!navigator.share){fallback(t,files);return}
+var data={text:t};
+try{if(files.length&&navigator.canShare&&navigator.canShare({files:files}))data.files=files}catch(e){}
+try{navigator.share(data).then(function(){m.textContent=files.length&&!data.files?"Shared the results. Your phone could not attach photos here, so add them in your messages app.":"Shared."},function(e){if(e&&e.name==="AbortError")return;fallback(t,files)})}catch(e){fallback(t,files)}};
+function loadImg(file){return new Promise(function(res){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({d:c.toDataURL("image/jpeg",0.8),w:c.width,h:c.height})};im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.src=u})}
+async function buildPdf(){
+var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("no pdf library");
+var d=new J({unit:"mm",format:"a4"}),W=210,M=14,y=44,G=[54,124,43],Y=[255,222,0],K=[28,43,24];
+function need(h){if(y+h>280){d.addPage();y=18}}
+function sec(t){need(16);d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(G[0],G[1],G[2]);d.text(t,M,y);y+=2;d.setDrawColor(Y[0],Y[1],Y[2]);d.setLineWidth(0.8);d.line(M,y,W-M,y);y+=7}
+function kvs(list){list.forEach(function(p,i){var x=M+(i%2)*92;if(i%2===0)need(7);d.setFontSize(9);d.setFont("helvetica","normal");d.setTextColor(93,107,85);d.text(p[0],x,y);d.setFont("helvetica","bold");d.setTextColor(K[0],K[1],K[2]);d.text(String(p[1]),x+30,y);if(i%2===1)y+=6});if(list.length%2)y+=6;y+=4}
+function row(c,w,head,hi){need(8);var x=M;if(head){d.setFillColor(G[0],G[1],G[2]);d.rect(M,y-5,W-2*M,7,"F");d.setTextColor(Y[0],Y[1],Y[2]);d.setFont("helvetica","bold")}else{if(hi){d.setFillColor(255,246,176);d.rect(M,y-5,W-2*M,7,"F")}d.setTextColor(K[0],K[1],K[2]);d.setFont("helvetica",hi?"bold":"normal")}d.setFontSize(9);c.forEach(function(t,i){d.text(String(t),x+w[i]-2,y,{align:"right"});x+=w[i]});if(!head){d.setDrawColor(207,217,197);d.setLineWidth(0.2);d.line(M,y+2,W-M,y+2)}y+=7}
+d.setFillColor(G[0],G[1],G[2]);d.rect(0,0,W,30,"F");d.setFillColor(Y[0],Y[1],Y[2]);d.rect(0,30,W,2,"F");
+d.setTextColor(Y[0],Y[1],Y[2]);d.setFont("helvetica","bold");var T=(st.title||"").trim();d.setProperties({title:T||"Grain Loss Report"});d.setFontSize(T?18:22);d.text(d.splitTextToSize(T||"Grain Loss Report",W-2*M)[0],M,16);
+d.setTextColor(255,255,255);d.setFont("helvetica","normal");d.setFontSize(10);d.text((T?"Grain Loss Report | ":"")+st.crop+" | "+new Date().toLocaleDateString(),M,24);
+sec("Setup");
+var L=UL(),kv=[["Combine",st.model||"-"],["Crop",st.crop],["Yield",f(yD(st.yield),2)+" "+L.y],["Cut width",f(FM.cut[0](st.cut),1)+" "+L.w],["Spread width",f(FM.spread[0](st.spread),1)+" "+L.w],["Catch tray",f(FM.tl[0](st.tl),1)+" x "+f(FM.tw[0](st.tw),1)+" "+L.t],["Machine rate",f(FM.perf[0](st.perf),1)+" "+L.r],["Price","$"+f(FM.price[0](st.price),(imp()&&!vol())?4:2)+L.p.slice(1)]];if(vol()||imp())kv.push(["Test weight",f(FM.twk[0](st.twk),1)+" "+L.tw]);
+if(st.useTkw!==false)kv.push(["Kernel weight",st.tkw+" g/1000"]);
+kvs(kv);
+sec("Current result");var r=result();
+if(r){kvs([["Loss",f(lD(r.loss,st.twk),2)+" "+L.l],["Loss of yield",f(r.pct,2)+"%"],["$ lost per "+L.a,"$"+f(r.dha*af(),2)],["$ lost per hr","$"+f(r.dhr,2)],["Average catch",gs(r.g)],["Catches",st.catches.length],["Rating",r.pct<1?"Good (under 1%)":r.pct<=2?"Acceptable (1-2%)":"High (over 2%)"]])}else{d.setFontSize(9);d.setTextColor(K[0],K[1],K[2]);d.text("No catches entered.",M,y);y+=10}
+if(st.lm!==false&&!isOld(st.model)&&r&&r.pct>0&&st.mon>0&&st.acc>0){sec("Loss monitor limit");kvs([["Monitor reading",String(st.mon)],["Acceptable loss",st.acc+"%"],["Measured loss",f(r.pct,2)+"%"],["New loss limit",f(st.mon*st.acc/r.pct,1)]])}
+if(st.rows.length){sec("Results table");var tw=[30,28,32,28,32,32];row(["Yield ("+L.y+")","Caught ("+(imp()?"oz":"g")+")","Loss ("+L.l+")","Loss (%)","$ lost /"+L.a,"$ lost /hr"],tw,true);st.rows.forEach(function(x){row([f(yD(x.y,x.tk),(vol()||imp())?1:2),imp()?f(x.g/GOZ,3):f(x.g,2),f(lD(x.loss,x.tk),2),f(x.pct,2),x.dha==null?"-":"$"+f(x.dha*af(),2),x.dhr==null?"-":"$"+f(x.dhr,2)],tw,false)});y+=6}
+var wsx=[];st.rows.forEach(function(x,i){if(x.set)wsx.push([x,i])});
+if(wsx.length){sec("Combine settings");wsx.forEach(function(p){var x=p[0],s=x.set,l=[];need(14);d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(G[0],G[1],G[2]);d.text("Result "+(p[1]+1)+" - "+(x.model||st.model)+" - "+f(lD(x.loss,x.tk),2)+" "+L.l+" ("+f(x.pct,2)+"%)",M,y);y+=6;[["Concave clearance","cc"," mm"],["Rotor speed","rs"," rpm"],["Fan speed","fs"," rpm"],["Chaffer position","ch"," mm"],["Sieve position","sv"," mm"]].forEach(function(a){if(s[a[1]])l.push([a[0],s[a[1]]+a[2]])});kvs(l);if(s.com){var t=d.splitTextToSize("Comments: "+s.com,W-2*M);need(t.length*5+4);d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(K[0],K[1],K[2]);d.text(t,M,y);y+=t.length*5+4}})}
+sec("Loss scale at "+f(yD(st.yield),1)+" "+L.y);var ps=[],best=-1,bd=9;for(var q=0.25;q<=3.001;q+=0.25)ps.push(q);
+if(r&&r.pct>=0.125&&r.pct<=3.125)ps.forEach(function(v,j){var e=Math.abs(v-r.pct);if(e<bd){bd=e;best=j}});
+var sw=[30,38,38,38,38];row(["Loss (%)","Grain ("+L.l+")","$ lost /"+L.a,"Grain ("+L.lh+")","$ lost /hr"],sw,true);
+ps.forEach(function(p,j){var kg=st.yield*1000*p/100;row([p.toFixed(2),f(lD(kg),2),"$"+f(kg/1000*st.price*af(),2),f(lhD(st.perf*p/100),1),"$"+f(st.perf*p/100*st.price,2)],sw,false,j===best)});y+=6;
+if(photos.length){sec("Photos");var imgs=[];for(var i=0;i<photos.length;i++){var o=await loadImg(photos[i].file);if(o)imgs.push(o)}
+var col=0,mh=0;imgs.forEach(function(o,i){var s=Math.min(88/o.w,70/o.h),w=o.w*s,h=o.h*s;if(col===0)need(76);d.addImage(o.d,"JPEG",M+col*94,y,w,h);mh=Math.max(mh,h);col++;if(col===2||i===imgs.length-1){y+=mh+6;col=0;mh=0}})}
+var n=d.getNumberOfPages();for(var k=1;k<=n;k++){d.setPage(k);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(93,107,85);d.text("Grain Loss Calculator - page "+k+" of "+n,W/2,291,{align:"center"})}
+return d.output("blob")}
+var pdfBlob=null,pdfName="";
+function savePdf(){var m=$("msg");if(!window.claude||!window.claude.use){var u=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=u;a.download=pdfName;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);m.textContent="PDF downloaded. Open it from your downloads to send it.";return}
+window.claude.use("downloads").then(function(dl){if(!dl){m.textContent="Saving is not available here.";return}
+return dl.save({filename:pdfName,data:pdfBlob}).then(function(){m.textContent="PDF saved. Open it and send it by text or email."},function(e){m.textContent=(e&&e.code==="declined")?"Save cancelled.":"Could not save the PDF here."})},function(){m.textContent="Saving is not available here."})}
+function sharePdf(){var fl=new File([pdfBlob],pdfName,{type:"application/pdf"});
+if(navigator.share&&navigator.canShare&&navigator.canShare({files:[fl]})){navigator.share({files:[fl],title:pdfName.replace(/\.pdf$/,"")}).catch(function(e){if(!e||e.name!=="AbortError")savePdf()})}else savePdf()}
+$("share").onclick=function(){var m=$("msg");
+if(!st.rows.length&&!result()){m.textContent="Add a catch first, then share.";return}
+m.textContent="Building PDF...";
+buildPdf().then(function(b){pdfBlob=b;pdfName=((st.title||"").replace(/[\/:*?"<>|\\]+/g," - ").replace(/\s+/g," ").replace(/^[ -]+|[ -]+$/g,"")||"Grain loss "+st.crop)+" "+new Date().toISOString().slice(0,10)+".pdf";$("pdfrow").style.display="flex";m.textContent="PDF ready. Tap Share PDF to send it or save it to Files or OneDrive, or tap Save to Files.";sharePdf()}).catch(function(){m.textContent="Could not build the PDF, so here is the text version.";fallback(text(),photos.map(function(p){return p.file}))})};
+$("sharePdf").onclick=sharePdf;$("savePdf").onclick=savePdf;$("lm").onchange=function(){st.lm=this.checked;upd()};
+var editI=-1,SK=["cc","rs","fs","ch","sv"];
+function openSet(i){editI=i;var x=st.rows[i],s=x.set||{};$("sttl").textContent=(x.model||st.model)+" - "+f(lD(x.loss,x.tk),2)+" "+UL().l+" ("+f(x.pct,2)+"% loss)";SK.forEach(function(k){$("s_"+k).value=s[k]||""});$("s_com").value=s.com||"";$("ov").style.display="flex"}
+function closeSet(){$("ov").style.display="none";editI=-1}
+$("tb").onclick=function(e){var tr=e.target.closest("tr");if(tr&&tr.hasAttribute("data-i"))openSet(+tr.getAttribute("data-i"))};
+$("setSave").onclick=function(){if(editI<0)return;var s={},any=false;SK.forEach(function(k){s[k]=$("s_"+k).value.trim();if(s[k])any=true});s.com=$("s_com").value.trim();if(s.com)any=true;st.rows[editI].set=any?s:null;closeSet();upd()};
+$("setCancel").onclick=closeSet;$("ov").onclick=function(e){if(e.target===this)closeSet()};
+$("model").onchange=function(){st.model=this.value;upd()};
+$("uM").onclick=function(){st.units="M";refill();upd()};$("uI").onclick=function(){st.units="I";refill();upd()};
+$("bW").onclick=function(){st.basis="W";refill();upd()};$("bV").onclick=function(){st.basis="V";refill();upd()};
+$("rtitle").value=st.title||"";$("rtitle").oninput=function(){st.title=this.value;persist()};
+(function(){var ms=$("model"),w=document.createElement("div"),yr=document.createElement("span");w.className="selw";yr.id="myr";ms.parentNode.insertBefore(w,ms);w.appendChild(ms);w.appendChild(yr);
+var g=$("model").closest(".grid"),nt=g.querySelector(".note");
+function sub(t){var e=document.createElement("div");e.className="sub";e.textContent=t;g.appendChild(e)}
+function add(id){g.appendChild($(id).closest("label"))}
+sub("Machine & crop");["model","crop","yield","twk","useTkw","tkw"].forEach(add);
+sub("Cut width & catch tray");["cut","spread","tl","tw","area"].forEach(add);g.appendChild(nt);
+sub("Economics");["perf","price"].forEach(add);
+Array.prototype.forEach.call(document.querySelectorAll(".card>h2"),function(h){h.onclick=function(){h.parentNode.classList.toggle("c")}})})();
+load();calc();
+</script>
+</body>
+</html>
