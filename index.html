@@ -42,6 +42,7 @@ main{counter-reset:st;padding-bottom:40px}
 .card>h2::after{content:"▾";margin-left:auto;color:var(--mute)}
 .card.c>h2::after{content:"▸"}
 .card.c>*:not(h2){display:none}
+body.simple .dtl{display:none!important}
 .selw{position:relative;margin-top:3px}.selw select{margin-top:0}
 #myr{position:absolute;top:0;bottom:0;right:44px;display:flex;align-items:center;font-style:italic;font-size:14px;color:var(--mute);pointer-events:none}
 .sub{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
@@ -101,12 +102,19 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 <label>Commodity price ($/t)<input id="price" type="number" inputmode="decimal" step="any" min="0"></label>
 <label>Test weight (kg/hL)<input id="twk" type="number" inputmode="decimal" step="0.1" min="1"></label>
 <div class="note" style="grid-column:1/-1;margin-top:0">Loss is scaled by spread width ÷ cut width. If both widths change by the same amount, the ratio stays 1 and the result stays the same for the same catch.</div>
+<div id="prof" class="dtl" style="grid-column:1/-1">
+<label>Client / location<input id="rtitle" type="text" maxlength="80" placeholder="e.g. Smith Farms / North paddock"></label>
+<button class="p" id="pSave" style="width:100%;margin-top:8px">Save profile</button>
+<div style="font-size:13px;color:var(--mute);margin:12px 0 3px">Saved profiles</div>
+<div class="row"><select id="pList" style="margin:0;flex:2"></select><button id="pLoad">Load</button><button id="pDel">Delete</button></div>
+<div id="pMsg" style="font-size:12px;color:var(--mute);margin-top:8px">A profile keeps your setup, catches, results and combine settings under this name on this phone. Photos are not saved.</div>
+</div>
 </div>
 </div>
 
 <div class="card">
 <h2>Catches</h2>
-<div class="seg"><button id="mW" class="on">Weight (g)</button><button id="mC">Grains counted</button></div>
+<div class="seg dtl"><button id="mW" class="on">Weight (g)</button><button id="mC">Grains counted</button></div>
 <label id="lab">Weight of cleaned catch (g)<input id="val" type="number" inputmode="decimal" min="0" step="any"></label>
 <div class="note" id="conv"></div>
 <div class="row" style="margin-top:10px"><button class="p" id="add">Add catch</button><button id="clr">Clear catches</button></div>
@@ -120,10 +128,10 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 <span class="badge" id="badge" style="background:var(--mute)">No data</span>
 <div class="stat"><span>Percent of yield</span><b id="pct">–</b></div>
 <div class="stat"><span id="lavg">Average catch (g)</span><b id="avg">–</b></div>
-<div class="stat"><span id="ldha">$ lost per ha</span><b id="dha">–</b></div>
-<div class="stat"><span>$ lost per hr</span><b id="dhr">–</b></div>
+<div class="stat dtl"><span id="ldha">$ lost per ha</span><b id="dha">–</b></div>
+<div class="stat dtl"><span>$ lost per hr</span><b id="dhr">–</b></div>
 <div class="stat"><span>Catches averaged</span><b id="n">0</b></div>
-<button class="p" id="save" style="width:100%;margin-top:10px">Save to results table</button>
+<button class="p dtl" id="save" style="width:100%;margin-top:10px">Save to results table</button>
 <p class="note">Under 1% is good, 1–2% acceptable, over 2% high. With pinched grain or small canola seeds, over 2% may be acceptable.</p>
 </div>
 
@@ -140,30 +148,30 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 </div>
 </div>
 
-<div class="card">
+<div class="card dtl">
 <h2>Results table</h2>
 <table><thead id="tth"></thead><tbody id="tb"></tbody></table>
 <div class="note" style="margin:0 0 8px">Use the Machine settings button under each result to record the combine settings.</div>
 <div class="row"><button id="undo">Remove last</button><button id="clrT">Clear table</button></div>
 </div>
 
-<div class="card">
+<div class="card dtl">
 <h2>Loss scale at your yield</h2>
 <table><thead id="sth"></thead><tbody id="sc"></tbody></table>
 <div class="note">Steps of 0.25% from 0.25% to 3%, using the yield, machine rate and price above. The nearest level to your current loss is highlighted.</div>
 </div>
 
-<div class="card">
+<div class="card dtl">
 <h2>Photos &amp; sharing</h2>
 <input id="pic" type="file" accept="image/*" multiple>
 <div class="thumbs" id="th"></div>
-<label>PDF title (Client / location)<input id="rtitle" type="text" maxlength="80" placeholder="e.g. Smith Farms / North paddock" style="margin-bottom:10px"></label>
 <button class="p" id="share" style="width:100%">Create &amp; share PDF</button>
 <div class="row" id="pdfrow" style="display:none;margin-top:8px"><button class="p" id="sharePdf">Share PDF</button><button id="savePdf">Save to Files</button></div>
 <textarea id="stext" rows="8" readonly></textarea>
 <div class="row" id="fb" style="display:none;margin-top:8px"><button id="copy">Copy text</button><a class="btn" id="sms" target="_blank" rel="noopener">Open text message</a></div>
 <div class="note" id="msg">Builds a PDF report with your setup, results, loss scale and photos. In the share sheet you can send it by text or email, or choose Save to Files or OneDrive.</div>
 </div>
+<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b>Detailed view</b><div class="note" style="margin:2px 0 0">Show all tools: profiles, costs, results table, loss scale, photos and PDF sharing.</div></div><input type="checkbox" id="dv" class="sw"></div>
 </main>
 <div id="ov"><div class="sheet">
 <h3>Combine settings</h3>
@@ -196,7 +204,7 @@ function load(){if(["S770","S780","S790"].indexOf(st.model)>-1)st.model+=" (<202
 function calc(){
 var a=(st.tl*st.tw)/10000;
 $("area").value=imp()?f(a*SQFT,3)+" ft²":f(a,4)+" m²";
-var u=st.useTkw!==false;if(!u)st.mode="W";var m=st.mode==="C";$("useTkw").checked=u;$("tkw").disabled=!u;$("mC").disabled=!u;$("mC").style.opacity=u?"":".4";
+var u=st.useTkw!==false;if(!u||!st.detail)st.mode="W";var m=st.mode==="C";$("useTkw").checked=u;$("tkw").disabled=!u;$("mC").disabled=!u;$("mC").style.opacity=u?"":".4";
 $("mW").className=m?"":"on";$("mC").className=m?"on":"";
 $("lab").firstChild.nodeValue=m?"Grains counted in tray":"Weight of cleaned catch ("+(imp()?"oz":"g")+")";$("mW").textContent="Weight ("+(imp()?"oz":"g")+")";
 var v=parseFloat($("val").value);
@@ -347,15 +355,33 @@ $("model").onchange=function(){st.model=this.value;upd()};
 $("uM").onclick=function(){st.units="M";refill();upd()};$("uI").onclick=function(){st.units="I";refill();upd()};
 $("bW").onclick=function(){st.basis="W";refill();upd()};$("bV").onclick=function(){st.basis="V";refill();upd()};
 $("rtitle").value=st.title||"";$("rtitle").oninput=function(){st.title=this.value;persist()};
+var PK=["model","crop","yield","tkw","useTkw","cut","spread","tl","tw","perf","price","twk","units","basis","mon","acc","lm","mode","title","catches","rows"];
+function pGet(){try{return JSON.parse(localStorage.getItem("glm_prof")||"{}")||{}}catch(e){return {}}}
+function pm(t){$("pMsg").textContent=t}
+function pFill(sel){var o=pGet(),n=Object.keys(o).sort(function(a,b){return o[b].t-o[a].t}),s=$("pList");s.innerHTML="";
+if(!n.length){var e=document.createElement("option");e.value="";e.textContent="No saved profiles yet";s.appendChild(e);return}
+n.forEach(function(k){var e=document.createElement("option");e.value=k;e.textContent=k+" ("+new Date(o[k].t).toLocaleDateString()+")";s.appendChild(e)});if(sel)s.value=sel}
+$("pSave").onclick=function(){var n=(st.title||"").trim();if(!n){pm("Enter a client / location name first.");return}
+var o=pGet(),d={};PK.forEach(function(k){d[k]=JSON.parse(JSON.stringify(st[k]===undefined?null:st[k]))});
+o[n]={t:Date.now(),d:d};try{localStorage.setItem("glm_prof",JSON.stringify(o));pm("Saved profile: "+n)}catch(e){pm("Could not save on this device.")}pFill(n)};
+$("pLoad").onclick=function(){var k=$("pList").value,o=pGet();if(!k||!o[k]){pm("Choose a saved profile first.");return}
+var d=JSON.parse(JSON.stringify(o[k].d));PK.forEach(function(x){if(d[x]!==null&&d[x]!==undefined)st[x]=d[x]});st.title=k;$("rtitle").value=k;load();upd();pm("Loaded profile: "+k)};
+var pdT=0;$("pDel").onclick=function(){var k=$("pList").value;if(!k)return;
+if(!pdT){pdT=1;$("pDel").textContent="Tap again to delete";setTimeout(function(){pdT=0;$("pDel").textContent="Delete"},3000);return}
+var o=pGet();delete o[k];try{localStorage.setItem("glm_prof",JSON.stringify(o))}catch(e){}pdT=0;$("pDel").textContent="Delete";pm("Deleted: "+k);pFill()};
+pFill();
 (function(){var ms=$("model"),w=document.createElement("div"),yr=document.createElement("span");w.className="selw";yr.id="myr";ms.parentNode.insertBefore(w,ms);w.appendChild(ms);w.appendChild(yr);
 var g=$("model").closest(".grid"),nt=g.querySelector(".note");
-function sub(t){var e=document.createElement("div");e.className="sub";e.textContent=t;g.appendChild(e)}
+function sub(t){var e=document.createElement("div");e.className="sub";e.textContent=t;g.appendChild(e);return e}
 function add(id){g.appendChild($(id).closest("label"))}
-sub("Machine & crop");["model","crop","yield","twk","useTkw","tkw"].forEach(add);
+g.appendChild($("prof"));sub("Machine & crop");["model","crop","yield","twk","useTkw","tkw"].forEach(add);
 sub("Cut width & catch tray");["cut","spread","tl","tw","area"].forEach(add);g.appendChild(nt);
-sub("Economics");["perf","price"].forEach(add);
+sub("Economics").className+=" dtl";["perf","price"].forEach(add);
+["perf","price","twk","useTkw","tkw"].forEach(function(id){$(id).closest("label").classList.add("dtl")});nt.classList.add("dtl");
 Array.prototype.forEach.call(document.querySelectorAll(".card>h2"),function(h){h.onclick=function(){h.parentNode.classList.toggle("c")}})})();
-load();calc();
+function view(){document.body.classList.toggle("simple",!st.detail);$("dv").checked=!!st.detail}
+$("dv").onchange=function(){st.detail=this.checked;view();persist()};
+view();load();calc();
 </script>
 </body>
 </html>
