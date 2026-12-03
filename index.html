@@ -43,6 +43,8 @@ main{counter-reset:st;padding-bottom:40px}
 .card.c>h2::after{content:"▸"}
 .card.c>*:not(h2){display:none}
 body.simple .dtl{display:none!important}
+.th{position:relative;display:inline-block;margin:2px 8px 2px 0}.th img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.th b{position:absolute;top:-6px;right:-6px;background:rgba(0,0,0,.7);color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-size:12px;cursor:pointer}
 .selw{position:relative;margin-top:3px}.selw select{margin-top:0}
 #myr{position:absolute;top:0;bottom:0;right:44px;display:flex;align-items:center;font-style:italic;font-size:14px;color:var(--mute);pointer-events:none}
 .sub{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
@@ -151,7 +153,7 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 <div class="card dtl">
 <h2>Results table</h2>
 <table><thead id="tth"></thead><tbody id="tb"></tbody></table>
-<div class="note" style="margin:0 0 8px">Use the Machine settings button under each result to record the combine settings.</div>
+<div class="note" id="tnote" style="margin:0 0 8px">Use the buttons under each result to add combine settings and an RDA snapshot.</div>
 <div class="row"><button id="undo">Remove last</button><button id="clrT">Clear table</button></div>
 </div>
 
@@ -219,7 +221,7 @@ var b=$("badge");
 if(r.pct<1){b.textContent="Good (under 1%)";b.style.background="var(--good)"}
 else if(r.pct<=2){b.textContent="Acceptable (1–2%)";b.style.background="var(--warn)"}
 else{b.textContent="High (over 2%)";b.style.background="var(--bad)"}}
-$("tb").innerHTML=st.rows.map(function(x,i){return "<tr data-i=\""+i+"\" style=\"cursor:pointer\"><td>"+(x.set?"● ":"")+f(yD(x.y,x.tk),(vol()||imp())?1:2)+"</td><td>"+(imp()?f(x.g/GOZ,3):f(x.g,1))+"</td><td>"+f(lD(x.loss,x.tk),2)+"</td><td>"+f(x.pct,2)+"</td><td>"+(x.dha==null?"–":"$"+f(x.dha*af(),2))+"</td><td>"+(x.dhr==null?"–":"$"+f(x.dhr,2))+"</td></tr><tr data-i=\""+i+"\"><td colspan=\"6\" style=\"text-align:left\"><button class=\"sbtn"+(x.set?" set":"")+"\">⚙ "+(x.set?"Machine settings saved - tap to edit":"Add machine settings")+"</button></td></tr>"}).join("")||'<tr><td colspan="6" style="text-align:center;color:var(--mute)">No saved results yet</td></tr>';scale(r);lim(r);
+$("tb").innerHTML=st.rows.map(function(x,i){return "<tr data-i=\""+i+"\" style=\"cursor:pointer\"><td>"+(x.set?"● ":"")+f(yD(x.y,x.tk),(vol()||imp())?1:2)+"</td><td>"+(imp()?f(x.g/GOZ,3):f(x.g,1))+"</td><td>"+f(lD(x.loss,x.tk),2)+"</td><td>"+f(x.pct,2)+"</td><td>"+(x.dha==null?"–":"$"+f(x.dha*af(),2))+"</td><td>"+(x.dhr==null?"–":"$"+f(x.dhr,2))+"</td></tr><tr data-i=\""+i+"\"><td colspan=\"6\" style=\"text-align:left\"><div class=\"row\"><button class=\"sbtn"+(x.set?" set":"")+"\" data-a=\"s\">⚙ "+(x.set?"Settings saved":"Machine settings")+"</button><button class=\"sbtn"+(x.imgs&&x.imgs.length?" set":"")+"\" data-a=\"p\">📷 "+(x.imgs&&x.imgs.length?"RDA snapshots ("+x.imgs.length+")":"RDA snapshot")+"</button></div></td></tr>"+(x.imgs&&x.imgs.length?"<tr data-i=\""+i+"\"><td colspan=\"6\" style=\"text-align:left\">"+x.imgs.map(function(m,k){var t=gI("glm_t_"+m.id);return t?"<span class=\"th\"><img src=\""+t+"\"><b data-a=\"x\" data-k=\""+k+"\">✕</b></span>":""}).join("")+"</td></tr>":"")}).join("")||'<tr><td colspan="6" style="text-align:center;color:var(--mute)">No saved results yet</td></tr>';scale(r);lim(r);
 }
 function scale(r){var h="",ps=[],best=-1,bd=9;for(var q=0.25;q<=3.001;q+=0.25)ps.push(q);if(r&&r.pct>=0.125&&r.pct<=3.125)ps.forEach(function(v,j){var d=Math.abs(v-r.pct);if(d<bd){bd=d;best=j}});ps.forEach(function(p,j){var kg=st.yield*1000*p/100,on=j===best;h+="<tr"+(on?' style="font-weight:700;color:var(--acc)"':"")+"><td>"+p.toFixed(2)+"</td><td>"+f(lD(kg),2)+"</td><td>"+f(kg/1000*st.price*af(),2)+"</td><td>"+f(lhD(st.perf*p/100),1)+"</td><td>"+f(st.perf*p/100*st.price,2)+"</td></tr>"});$("sc").innerHTML=h}
 function lim(r){$("lm").closest(".card").style.display=isOld(st.model)?"none":"";$("myr").textContent=isOld(st.model)?"MY24 and older":"MY25 and newer";var on=st.lm!==false;$("lm").checked=on;$("lmb").style.display=on?"":"none";
@@ -326,10 +328,12 @@ if(st.lm!==false&&!isOld(st.model)&&r&&r.pct>0&&st.mon>0&&st.acc>0){sec("Loss mo
 if(st.rows.length){sec("Results table");var tw=[30,28,32,28,32,32];row(["Yield ("+L.y+")","Caught ("+(imp()?"oz":"g")+")","Loss ("+L.l+")","Loss (%)","$ lost /"+L.a,"$ lost /hr"],tw,true);st.rows.forEach(function(x){row([f(yD(x.y,x.tk),(vol()||imp())?1:2),imp()?f(x.g/GOZ,3):f(x.g,2),f(lD(x.loss,x.tk),2),f(x.pct,2),x.dha==null?"-":"$"+f(x.dha*af(),2),x.dhr==null?"-":"$"+f(x.dhr,2)],tw,false)});y+=6}
 var wsx=[];st.rows.forEach(function(x,i){if(x.set)wsx.push([x,i])});
 if(wsx.length){sec("Combine settings");wsx.forEach(function(p){var x=p[0],s=x.set,l=[];need(14);d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(G[0],G[1],G[2]);d.text("Result "+(p[1]+1)+" - "+(x.model||st.model)+" - "+f(lD(x.loss,x.tk),2)+" "+L.l+" ("+f(x.pct,2)+"%)",M,y);y+=6;[["Concave clearance","cc"," mm"],["Rotor speed","rs"," rpm"],["Fan speed","fs"," rpm"],["Chaffer position","ch"," mm"],["Sieve position","sv"," mm"]].forEach(function(a){if(s[a[1]])l.push([a[0],s[a[1]]+a[2]])});kvs(l);if(s.com){var t=d.splitTextToSize("Comments: "+s.com,W-2*M);need(t.length*5+4);d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(K[0],K[1],K[2]);d.text(t,M,y);y+=t.length*5+4}})}
-sec("Loss scale at "+f(yD(st.yield),1)+" "+L.y);var ps=[],best=-1,bd=9;for(var q=0.25;q<=3.001;q+=0.25)ps.push(q);
+var wim=[];st.rows.forEach(function(x,i){if(x.imgs&&x.imgs.length)wim.push([x,i])});
+if(wim.length){sec("RDA snapshots");wim.forEach(function(p){var x=p[0],ims=[];x.imgs.forEach(function(m){var dd=gI("glm_i_"+m.id);if(dd)ims.push({d:dd,w:m.w,h:m.h})});if(!ims.length)return;need(14);d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(G[0],G[1],G[2]);d.text("Result "+(p[1]+1)+" - "+(x.model||st.model)+" - "+f(lD(x.loss,x.tk),2)+" "+L.l+" ("+f(x.pct,2)+"%)",M,y);y+=6;var col=0,mh=0;ims.forEach(function(o,i){var s=Math.min(88/o.w,70/o.h),w=o.w*s,h=o.h*s;if(col===0)need(76);d.addImage(o.d,"JPEG",M+col*94,y,w,h);mh=Math.max(mh,h);col++;if(col===2||i===ims.length-1){y+=mh+6;col=0;mh=0}})})}
+sec("Loss scale at "+f(yD(st.yield),1)+" "+L.y+" (within 1% of result)");var ps=[],best=-1,bd=9;for(var q=0.25;q<=3.001;q+=0.25)ps.push(q);
 if(r&&r.pct>=0.125&&r.pct<=3.125)ps.forEach(function(v,j){var e=Math.abs(v-r.pct);if(e<bd){bd=e;best=j}});
 var sw=[30,38,38,38,38];row(["Loss (%)","Grain ("+L.l+")","$ lost /"+L.a,"Grain ("+L.lh+")","$ lost /hr"],sw,true);
-ps.forEach(function(p,j){var kg=st.yield*1000*p/100;row([p.toFixed(2),f(lD(kg),2),"$"+f(kg/1000*st.price*af(),2),f(lhD(st.perf*p/100),1),"$"+f(st.perf*p/100*st.price,2)],sw,false,j===best)});y+=6;
+var rp=r?r.pct:(st.rows.length?st.rows[st.rows.length-1].pct:null);ps.forEach(function(p,j){if(rp!=null&&Math.abs(p-rp)>1.0001)return;var kg=st.yield*1000*p/100;row([p.toFixed(2),f(lD(kg),2),"$"+f(kg/1000*st.price*af(),2),f(lhD(st.perf*p/100),1),"$"+f(st.perf*p/100*st.price,2)],sw,false,j===best)});y+=6;
 if(photos.length){sec("Photos");var imgs=[];for(var i=0;i<photos.length;i++){var o=await loadImg(photos[i].file);if(o)imgs.push(o)}
 var col=0,mh=0;imgs.forEach(function(o,i){var s=Math.min(88/o.w,70/o.h),w=o.w*s,h=o.h*s;if(col===0)need(76);d.addImage(o.d,"JPEG",M+col*94,y,w,h);mh=Math.max(mh,h);col++;if(col===2||i===imgs.length-1){y+=mh+6;col=0;mh=0}})}
 var n=d.getNumberOfPages();for(var k=1;k<=n;k++){d.setPage(k);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(93,107,85);d.text("Grain Loss Calculator - page "+k+" of "+n,W/2,291,{align:"center"})}
@@ -348,7 +352,19 @@ $("sharePdf").onclick=sharePdf;$("savePdf").onclick=savePdf;$("lm").onchange=fun
 var editI=-1,SK=["cc","rs","fs","ch","sv"];
 function openSet(i){editI=i;var x=st.rows[i],s=x.set||{};$("sttl").textContent=(x.model||st.model)+" - "+f(lD(x.loss,x.tk),2)+" "+UL().l+" ("+f(x.pct,2)+"% loss)";SK.forEach(function(k){$("s_"+k).value=s[k]||""});$("s_com").value=s.com||"";$("ov").style.display="flex"}
 function closeSet(){$("ov").style.display="none";editI=-1}
-$("tb").onclick=function(e){var tr=e.target.closest("tr");if(tr&&tr.hasAttribute("data-i"))openSet(+tr.getAttribute("data-i"))};
+var IM={},rdaI=-1,rin=document.createElement("input");rin.type="file";rin.accept="image/*";rin.multiple=true;rin.style.display="none";document.body.appendChild(rin);
+function gI(k){if(IM[k])return IM[k];var v=null;try{v=localStorage.getItem(k)}catch(e){}if(v)IM[k]=v;return v}
+function sI(k,v){IM[k]=v;try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function shrink(file,max,q){return new Promise(function(res){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res({d:c.toDataURL("image/jpeg",q),w:c.width,h:c.height})};im.onerror=function(){URL.revokeObjectURL(u);res(null)};im.src=u})}
+rin.onchange=function(){var row=st.rows[rdaI],fl=Array.prototype.slice.call(rin.files);rin.value="";if(!row||!fl.length)return;var warn=false;
+Promise.all(fl.map(function(f2){return shrink(f2,1000,0.65).then(function(a){if(!a)return null;return shrink(f2,160,0.6).then(function(b){return b?{a:a,b:b}:null})})})).then(function(list){
+list.forEach(function(o){if(!o)return;var id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(!sI("glm_i_"+id,o.a.d))warn=true;sI("glm_t_"+id,o.b.d);(row.imgs=row.imgs||[]).push({id:id,w:o.a.w,h:o.a.h})});
+$("tnote").textContent=warn?"Phone storage is full, so these images will be lost when you close the page.":"Use the buttons under each result to add combine settings and an RDA snapshot.";upd()})};
+function rmImg(i,k){var row=st.rows[i];if(!row||!row.imgs)return;var m=row.imgs.splice(k,1)[0];if(m){["glm_i_","glm_t_"].forEach(function(p){delete IM[p+m.id];try{localStorage.removeItem(p+m.id)}catch(e){}})}if(!row.imgs.length)row.imgs=null;upd()}
+$("tb").onclick=function(e){if(e.target.tagName==="IMG")return;var b=e.target.closest("[data-a]"),tr=e.target.closest("tr");if(!tr||!tr.hasAttribute("data-i"))return;var i=+tr.getAttribute("data-i"),a=b?b.getAttribute("data-a"):"s";
+if(a==="p"){rdaI=i;rin.click();return}
+if(a==="x"){rmImg(i,+b.getAttribute("data-k"));return}
+openSet(i)};
 $("setSave").onclick=function(){if(editI<0)return;var s={},any=false;SK.forEach(function(k){s[k]=$("s_"+k).value.trim();if(s[k])any=true});s.com=$("s_com").value.trim();if(s.com)any=true;st.rows[editI].set=any?s:null;closeSet();upd()};
 $("setCancel").onclick=closeSet;$("ov").onclick=function(e){if(e.target===this)closeSet()};
 $("model").onchange=function(){st.model=this.value;upd()};
