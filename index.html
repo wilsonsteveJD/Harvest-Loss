@@ -198,7 +198,7 @@ var NEWM=["X9 1100","X9 1000","S7 900","S7 800","S7 700","S7 600"],OLDM=["X9 110
 function isOld(m){return OLDM.indexOf(m)>-1}
 [["2025 and newer",NEWM],["2024 and older",OLDM]].forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(m){var o=document.createElement("option");o.value=m;o.textContent=m.replace(" (<2024)","");og.appendChild(o)});$("model").appendChild(og)});
 var sel=$("crop");
-Object.keys(CROPS).forEach(function(c){var o=document.createElement("option");o.value=o.textContent=c;sel.appendChild(o)});
+Object.keys(CROPS).sort().forEach(function(c){var o=document.createElement("option");o.value=o.textContent=c;sel.appendChild(o)});
 try{var s=JSON.parse(localStorage.getItem("glm2")||"null");if(s&&s.crop)st=s}catch(e){}
 function persist(){try{localStorage.setItem("glm2",JSON.stringify(st))}catch(e){}}
 function f(x,d){return isFinite(x)?x.toFixed(d):"–"}
